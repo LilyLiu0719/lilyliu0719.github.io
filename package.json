@@ -1,0 +1,12 @@
+{
+  "name": "personal-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "drafts": "node build.mjs --drafts"
+  },
+  "dependencies": {
+    "marked": "^15.0.0"
+  }
+}
