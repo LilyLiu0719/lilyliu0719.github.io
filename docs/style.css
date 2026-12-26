@@ -33,7 +33,9 @@ a:hover { text-decoration-thickness: 3px; }
 
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 32px; padding-block: 16px; }
 .top a { display: inline-block; padding-block: 8px; text-decoration: none; }
-.top nav { display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 16px; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 24px; margin-left: auto; }
+.tools { display: flex; align-items: center; gap: 24px; }
+.top { column-gap: 24px; }
 .top nav a:hover, .top nav [aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
 .me { font-weight: 700; }
 .lang { color: var(--soft); }
@@ -90,7 +92,7 @@ dt { font-weight: 700; }
 .prose h2 { margin-top: 2em; }
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose blockquote { margin-inline: 0; padding-left: 1.2em; border-left: 1px solid var(--ink); }
-.prose img { max-width: 100%; height: auto; }
+.prose img { display: block; max-width: 100%; height: auto; }
 .prose pre { overflow-x: auto; font-size: 15px; }
 
 footer.wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-block: 32px; color: var(--soft); font-size: 15px; }
@@ -98,6 +100,9 @@ footer.wrap { display: flex; flex-wrap: wrap; justify-content: space-between; ga
 
 @media (max-width: 640px) {
   .split, .rows > div { grid-template-columns: minmax(0, 1fr); }
-  .top { column-gap: 12px; }
-  .top nav { gap: 0 14px; }
+  /* Name and tools on the first line, links on the second. Home has no name, so one line fits. */
+  .top { column-gap: 10px; }
+  .top nav { order: 1; flex-basis: 100%; gap: 0 18px; margin: 0; }
+  .tools { gap: 14px; }
+  .top-home nav { order: 0; flex-basis: auto; gap: 0 10px; }
 }

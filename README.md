@@ -26,6 +26,8 @@
 
 - `content.mjs`：文章以外的所有文案（中英文各一份）和聯絡方式。聯絡方式留空就不顯示
 - `posts/zh/`、`posts/en/`：文章。兩邊檔名一樣就會互相對應，只寫一種語言也可以
+- `life/zh/`、`life/en/`：生活札記，規則跟 `posts/` 一樣
+- `static/photos/`：文章裡的照片
 - `static/`：樣式、照片、icon。顏色都在 `style.css` 最上面
 - `art.mjs`：首頁的插圖
 - `docs/`：build 出來的網站，不要手動改
@@ -46,6 +48,18 @@ draft: true
 ```
 
 把 `draft: true` 那行刪掉就會公開。
+
+## 寫生活札記
+
+一樣的格式，放在 `life/zh/` 或 `life/en/`。可以多加一行 `tag:`，會顯示在日期前面，例如 `tag: 起司`、`tag: 日常`、`tag: 文化觀察`。
+
+照片放 `static/photos/`，內文這樣寫：
+
+```
+![照片說明](photos/brie.jpg)
+```
+
+照片請用 JPG，長邊 1600px 左右就夠。手機照片可能帶有拍攝地點，從「照片」app 輸出時不要勾選位置資訊。
 
 ## 更新
 
