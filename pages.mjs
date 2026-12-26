@@ -83,13 +83,13 @@ ${path ? `<a class="me" href="${go('')}">${esc(t.name)}</a>` : '<span></span>'}
 ${shelf}
 </section>
 <section class="blocks">
-<div class="pitch"><p>${t.hero.split(/(?<=，)/).map((s) => `<span>${esc(s)}</span>`).join('')}</p><a href="${go('writing')}">${esc(t.readWriting)}</a></div>
+<div class="pitch"><p>${t.hero.split(/(?<=，)/).map((s) => `<span>${esc(s)}</span>`).join('')}</p>${posts[lang].length ? `<a href="${go('writing')}">${esc(t.readWriting)}</a>` : `<a href="${go('about')}">${esc(t.readAbout)}</a>`}</div>
 <div class="askbox"><h2>${esc(t.ask)}</h2><p>${esc(t.askLead)}</p><a href="${go('ask')}">${esc(t.howTitle)}</a></div>
 </section>
 <section class="works"><h2 class="sr">${esc(t.workTitle)}</h2>${t.work.map(([k, v], i) => `<div>${icons[i]}<h3>${esc(k)}</h3><p>${esc(v)}</p></div>`).join('')}</section>
 </div>
-${posts[lang].length ? split(h2(t.writing), `${list(go, posts[lang].slice(0, 3))}<p><a class="more" href="${go('writing')}">${esc(t.allWriting)}</a></p>`, 'ruled') : ''}
-${split(h2(t.offTitle), rows(t.off), 'ruled')}`);
+${posts[lang].length ? split(h2(t.writing), `${list(go, posts[lang].slice(0, 3))}<p><a class="more" href="${go('writing')}">${esc(t.allWriting)}</a></p>`) : ''}
+${split(h2(t.offTitle), rows(t.off))}`);
 
     add('writing', t.writing, t.writingIntro, (go) => split(h1(t.writing), lead(t.writingIntro) + list(go, posts[lang]), 'first'));
 
@@ -99,8 +99,8 @@ ${split(h1(t.ask), lead(t.askLead) + rows(t.askTypes), 'first')}
 
     add('about', t.about, t.description, () => `
 ${split(h1(t.about), `<div class="prose">${t.bio.map((s) => `<p>${esc(s)}</p>`).join('')}</div>`, 'first')}
-${split(h2(t.factsTitle), rows(t.facts))}
 ${split(h2(t.expTitle), rows(t.exp))}
+${split(h2(t.factsTitle), rows(t.facts))}
 ${split(h2(t.contactTitle), contact)}`);
 
     for (const p of posts[lang]) {

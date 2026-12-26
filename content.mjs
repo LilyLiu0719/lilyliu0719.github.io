@@ -22,6 +22,7 @@ export const text = {
     school: 'Stanford MS, Electrical Engineering',
     where: 'Redwood City, California',
     readWriting: 'Read my writing',
+    readAbout: 'See my experience', // shown until the first post is out
     portrait: 'Portrait of Lily Liu',
     workTitle: 'What I work on',
     work: [
@@ -86,6 +87,7 @@ export const text = {
     school: 'Stanford 電機碩士',
     where: 'Redwood City, California',
     readWriting: '看文章',
+    readAbout: '看我的經歷', // 還沒有文章時顯示這個
     portrait: 'Lily Liu 的照片',
     workTitle: '工作內容',
     work: [
