@@ -66,7 +66,8 @@ ${path ? `<a class="me" href="${go('')}">${esc(t.name)}</a>` : ''}
       });
     };
 
-    const rows = (r) => `<dl class="rows">${r.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+    // A row is [label, text] or [label, text, url]; with a url the label is a link.
+    const rows = (r) => `<dl class="rows">${r.map(([k, v, url]) => `<div><dt>${url ? `<a href="${esc(url)}">${esc(k)}</a>` : esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
     const split = (head, body, cls = '') => `<section class="wrap split ${cls}">${head}<div>${body}</div></section>`;
     const h2 = (s) => `<h2>${esc(s)}</h2>`;
     const h1 = (s) => `<h1>${esc(s)}</h1>`;

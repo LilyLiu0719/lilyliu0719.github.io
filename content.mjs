@@ -7,6 +7,8 @@ export const links = {
   github: 'https://github.com/lilyliu0719',
 };
 
+const paper = 'https://www.sciencedirect.com/science/article/abs/pii/S1364815225004724';
+
 export const text = {
   en: {
     name: 'Lily Liu',
@@ -35,7 +37,7 @@ export const text = {
     made: [
       ['Distributed AI Hub', 'A vendor-neutral reference architecture for secure AI gateways on Equinix Fabric. I started it, built its partner ecosystem, and run its hands-on lab.'],
       ['Medical document recognition', 'Built at BravoAI for 14 insurance companies. Processing went from 10 days to 30 minutes, at 95% accuracy.'],
-      ['PyPES', 'A data and metadata schema for portable water system models. Co-author, Environmental Modelling & Software, 2026.'],
+      ['PyPES', 'A data and metadata schema for portable water system models. Co-author, Environmental Modelling & Software, 2026.', paper],
     ],
     allMade: 'All experience',
     writingIntro: 'Notes on AI, and on whatever else I am reading.',
@@ -72,7 +74,7 @@ export const text = {
     facts: [
       ['Stanford University', 'MS in Electrical Engineering, 2025'],
       ['National Taiwan University', 'BS in Electrical Engineering, 2021'],
-      ['Paper', 'Chapin, Liu, Mauter. PyPES: A data and metadata schema for portable water system models. Environmental Modelling & Software, 2026.'],
+      ['Paper', 'Chapin, Liu, Mauter. PyPES: A data and metadata schema for portable water system models. Environmental Modelling & Software, 2026.', paper],
       ['Certification', 'JNCIA-Junos, 2026'],
     ],
     offTitle: 'Away from work',
@@ -111,7 +113,7 @@ export const text = {
     made: [
       ['Distributed AI Hub', '建在 Equinix Fabric 上、不綁廠商的 secure AI gateway 參考架構。由我發起，也負責找合作夥伴和維運 hands-on lab。'],
       ['醫療文件辨識系統', '在 BravoAI 幫 14 家保險公司做的。處理時間從 10 天縮短到 30 分鐘，準確率 95%。'],
-      ['PyPES', '讓供水系統模型可以通用的 data 和 metadata schema。論文共同作者，Environmental Modelling & Software，2026。'],
+      ['PyPES', '讓供水系統模型可以通用的 data 和 metadata schema。論文共同作者，Environmental Modelling & Software，2026。', paper],
     ],
     allMade: '完整經歷',
     writingIntro: '寫 AI，也寫最近在讀的東西。',
@@ -148,7 +150,7 @@ export const text = {
     facts: [
       ['Stanford University', '電機工程碩士，2025'],
       ['國立台灣大學', '電機工程學士，2021'],
-      ['論文', 'Chapin, Liu, Mauter. PyPES: A data and metadata schema for portable water system models. Environmental Modelling & Software, 2026.'],
+      ['論文', 'Chapin, Liu, Mauter. PyPES: A data and metadata schema for portable water system models. Environmental Modelling & Software, 2026.', paper],
       ['證照', 'JNCIA-Junos，2026'],
     ],
     offTitle: '工作以外',
