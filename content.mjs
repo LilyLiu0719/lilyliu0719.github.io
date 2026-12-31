@@ -9,6 +9,13 @@ export const links = {
 
 const paper = 'https://www.sciencedirect.com/science/article/abs/pii/S1364815225004724';
 
+const credly = (id) => `https://www.credly.com/badges/${id}`;
+const certs = {
+  infra: credly('819e95d9-fce4-4f17-bd43-017b65e830f1'),
+  advisor: credly('de9ad429-c6ea-4cf8-8830-8a5b1d7eb87d'),
+  junos: credly('eb43a539-c310-4581-8bcb-fbe503ea8a9d'),
+};
+
 export const text = {
   en: {
     name: 'Lily Liu',
@@ -62,7 +69,7 @@ export const text = {
     bio: [
       'I am a solutions architect at Equinix, in the Solution Validation Center. I work on agentic AI, secure AI gateways, and what inference really costs across clouds. Most weeks that means talking to customers, building something with them, and seeing if it holds up.',
       'Before that I spent four years in Taipei as a data scientist, and started a small teaching business on the side. Then I came to Stanford for a master’s in electrical engineering.',
-      'I am from Taiwan, live in Silicon Valley, and work in Mandarin and English.',
+      'I am from Taiwan, live in Silicon Valley, and work in Mandarin and English. My paper and some certifications are under Yin-Li Liu.',
     ],
     expTitle: 'Experience',
     exp: [
@@ -71,12 +78,17 @@ export const text = {
       ['ApooEdu', 'Founder, 2020 to 2023, Taipei. Grew it to profitability with more than 100 students. Taught deep learning for fintech at NYCU.'],
       ['BravoAI', 'Data Scientist, 2019 to 2023, Taipei. Built a medical document recognition system for 14 insurance companies. Processing went from 10 days to 30 minutes, at 95% accuracy.'],
     ],
+    certsTitle: 'Certifications',
+    certs: [
+      ['AI Infrastructure and Operations', 'NVIDIA-Certified Associate, March 2026', certs.infra],
+      ['AI Advisor, Technical Sales', 'NVIDIA, September 2025', certs.advisor],
+      ['JNCIA-Junos', 'Juniper Networks Certified Associate, September 2026', certs.junos],
+    ],
     factsTitle: 'Education and research',
     facts: [
       ['Stanford University', 'MS in Electrical Engineering, 2025'],
       ['National Taiwan University', 'BS in Electrical Engineering, 2021'],
       ['Paper', 'Chapin, Liu, Mauter. PyPES: A data and metadata schema for portable water system models. Environmental Modelling & Software, 2026.', paper],
-      ['Certification', 'JNCIA-Junos, 2026'],
     ],
     offTitle: 'Away from work',
     off: [
@@ -139,7 +151,7 @@ export const text = {
     bio: [
       '我是 Equinix 的 Solutions Architect，在 Solution Validation Center。主要做 agentic AI、secure AI gateway，還有跨雲的 inference 成本。平常就是跟客戶開會、一起把東西做出來，看行不行得通。',
       '之前在台北當了四年 data scientist，同時自己開了一個小的教學事業，後來到 Stanford 念電機碩士。',
-      '台灣人，住在矽谷，中英文都用。',
+      '台灣人，住在矽谷，中英文都用。論文和部分證照用的名字是 Yin-Li Liu。',
     ],
     expTitle: '工作經歷',
     exp: [
@@ -148,12 +160,17 @@ export const text = {
       ['ApooEdu', '創辦人，2020 到 2023，台北。做到獲利，教過 100 多位學生。也在陽明交大教過 deep learning for fintech。'],
       ['BravoAI', 'Data Scientist，2019 到 2023，台北。幫 14 家保險公司做醫療文件辨識系統，處理時間從 10 天縮短到 30 分鐘，準確率 95%。'],
     ],
+    certsTitle: '證照',
+    certs: [
+      ['AI Infrastructure and Operations', 'NVIDIA-Certified Associate，2026 年 3 月', certs.infra],
+      ['AI Advisor, Technical Sales', 'NVIDIA，2025 年 9 月', certs.advisor],
+      ['JNCIA-Junos', 'Juniper Networks Certified Associate，2026 年 9 月', certs.junos],
+    ],
     factsTitle: '學歷和研究',
     facts: [
       ['Stanford University', '電機工程碩士，2025'],
       ['國立台灣大學', '電機工程學士，2021'],
       ['論文', 'Chapin, Liu, Mauter. PyPES: A data and metadata schema for portable water system models. Environmental Modelling & Software, 2026.', paper],
-      ['證照', 'JNCIA-Junos，2026'],
     ],
     offTitle: '工作以外',
     off: [

@@ -119,6 +119,7 @@ ${split(h1(t.ask), lead(t.askLead) + rows(t.askTypes), 'first')}
     add('about', t.about, t.description, () => `
 ${split(h1(t.about), `<div class="prose">${t.bio.map((s) => `<p>${esc(s)}</p>`).join('')}</div>`, 'first')}
 ${split(h2(t.expTitle), rows(t.exp))}
+${split(h2(t.certsTitle), rows(t.certs))}
 ${split(h2(t.factsTitle), rows(t.facts))}
 ${split(h2(t.contactTitle), contact)}`);
 
