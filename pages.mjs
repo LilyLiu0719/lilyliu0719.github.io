@@ -28,7 +28,7 @@ function readPosts(section, lang, drafts) {
       return { ...meta, draft: meta.draft === 'true', slug: f.slice(0, -3), html: marked.parse(m[2]) };
     })
     .filter((p) => drafts || !p.draft)
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
 
 // link(from, to) returns an href between two page paths, such as 'zh/about'.
@@ -75,13 +75,16 @@ ${path ? `<a class="me" href="${go('')}">${esc(t.name)}</a>` : ''}
     const when = (p) => p.draft ? t.draft : new Date(p.date).toLocaleDateString(lang === 'zh' ? 'zh-TW' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
     const meta = (p) => [p.tag, when(p)].filter(Boolean).map(esc).join(' · ');
     const list = (go, section, items) => items.length
-      ? `<ul class="posts">${items.map((p) => `<li><a href="${go(`${section}/${p.slug}`)}">${esc(p.title)}</a><p>${esc(p.summary)}</p><small>${meta(p)}</small></li>`).join('')}</ul>`
-      : posts[section][other].length
-        ? `<p><a class="more" lang="${t.htmlLang}" href="${go(section, other)}">${esc(t.readOther)}</a></p>`
-        : `<p class="quiet">${esc(t.empty)}</p>`;
+      ? `<ul class="posts">${items.map((p) => `<li${p.foreign ? ` lang="${text[other].htmlLang}"` : ''}><a href="${go(`${section}/${p.slug}`, p.foreign ? other : lang)}">${esc(p.title)}</a><p>${esc(p.summary)}</p><small lang="${t.htmlLang}">${[p.foreign && t.inOther, meta(p)].filter(Boolean).join(' · ')}</small></li>`).join('')}</ul>`
+      : `<p class="quiet">${esc(t.empty)}</p>`;
+    // A post written in only one language is listed on both sides, marked with its language.
+    const listed = (section) => [
+      ...posts[section][lang],
+      ...posts[section][other].filter((p) => !posts[section][lang].some((q) => q.slug === p.slug)).map((p) => ({ ...p, foreign: true })),
+    ].sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
     // Home shows the newest posts of a section once it has any.
-    const latest = (go, section, all) => posts[section][lang].length
-      ? split(h2(t[section]), `${list(go, section, posts[section][lang].slice(0, 3))}<p><a class="more" href="${go(section)}">${esc(all)}</a></p>`)
+    const latest = (go, section, all) => listed(section).length
+      ? split(h2(t[section]), `${list(go, section, listed(section).slice(0, 3))}<p><a class="more" href="${go(section)}">${esc(all)}</a></p>`)
       : '';
     const contact = links.email || links.linkedin
       ? `<p class="contact">${links.email ? `<a href="mailto:${esc(links.email)}">${esc(links.email)}</a>` : ''}${links.linkedin ? `<a href="${esc(links.linkedin)}">LinkedIn</a>` : ''}</p>`
@@ -106,8 +109,8 @@ ${latest(go, 'writing', t.allWriting)}
 ${latest(go, 'life', t.allLife)}
 ${split(h2(t.offTitle), rows(t.off))}`);
 
-    add('writing', t.writing, t.writingIntro, (go) => split(h1(t.writing), lead(t.writingIntro) + list(go, 'writing', posts.writing[lang]), 'first'));
-    add('life', t.life, t.lifeIntro, (go) => split(h1(t.life), lead(t.lifeIntro) + list(go, 'life', posts.life[lang]), 'first'));
+    add('writing', t.writing, t.writingIntro, (go) => split(h1(t.writing), lead(t.writingIntro) + list(go, 'writing', listed('writing')), 'first'));
+    add('life', t.life, t.lifeIntro, (go) => split(h1(t.life), lead(t.lifeIntro) + list(go, 'life', listed('life')), 'first'));
 
     add('ask', t.ask, t.askLead, () => `
 ${split(h1(t.ask), lead(t.askLead) + rows(t.askTypes), 'first')}

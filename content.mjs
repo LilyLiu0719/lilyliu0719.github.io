@@ -44,7 +44,7 @@ export const text = {
     allWriting: 'All writing',
     lifeIntro: 'Cheese I have tried, everyday things, and notes on culture.',
     allLife: 'All life notes',
-    readOther: 'Read the ones in Chinese',
+    inOther: 'In Chinese', // shown on posts that have no English version
     empty: 'The first post is on its way.',
     draft: 'Draft',
     askLead: 'People often ask me for help when they are stuck, and I enjoy it. Mostly resumes and applications.',
@@ -120,7 +120,7 @@ export const text = {
     allWriting: '所有文章',
     lifeIntro: '起司開箱、日常，還有一些文化觀察。',
     allLife: '所有札記',
-    readOther: '先看英文的',
+    inOther: '英文', // 只有英文版的文章會標這個
     empty: '第一篇還在寫。',
     draft: '草稿',
     askLead: '常有朋友遇到問題來找我，我也喜歡幫忙。最常見的是看履歷和申請資料。',
