@@ -46,7 +46,7 @@ export function makePages({ drafts = false, link, asset }) {
       const from = at(lang, path);
       const go = (p, l = lang) => link(from, at(l, p));
       const nav = ['writing', 'life', 'ask', 'about']
-        .map((k) => `<a href="${go(k)}"${path.split('/')[0] === k ? ' aria-current="page"' : ''}>${esc(t[k])}</a>`).join('');
+        .map((k) => /* English labels in both languages */ `<a href="${go(k)}"${path.split('/')[0] === k ? ' aria-current="page"' : ''}${lang === 'en' ? '' : ' lang="en"'}>${esc(text.en[k])}</a>`).join('');
       const social = [
         links.email && `<a href="mailto:${esc(links.email)}">${esc(links.email)}</a>`,
         links.linkedin && `<a href="${esc(links.linkedin)}">LinkedIn</a>`,
@@ -126,7 +126,15 @@ ${split(h2(t.contactTitle), contact)}`);
       const paired = posts[section][other].some((q) => q.slug === p.slug);
       // Photos live in static/photos/ and are written as photos/name.jpg in Markdown.
       add(`${section}/${p.slug}`, p.title, p.summary,
-        (go, from) => `<article class="wrap split first"><p class="quiet">${meta(p)}</p><div class="prose">${h1(p.title)}${p.html.replaceAll('src="photos/', `loading="lazy" src="${asset(from, 'photos/')}`)}</div></article>`,
+        (go, from) => {
+          // Every ## heading gets an id and a line in the side list.
+          const toc = [];
+          const html = p.html
+            .replaceAll('src="photos/', `loading="lazy" src="${asset(from, 'photos/')}`)
+            .replace(/<h2>(.*?)<\/h2>/g, (_, inner) => `<h2 id="s${toc.push(inner.replace(/<[^>]+>/g, ''))}">${inner}</h2>`);
+          const side = toc.length > 1 ? `<nav class="toc" aria-label="${esc(t.toc)}"><p>${esc(t.toc)}</p><ol>${toc.map((s, i) => `<li><a href="#s${i + 1}">${s}</a></li>`).join('')}</ol></nav>` : '';
+          return `<article class="post"><header><p class="quiet">${meta(p)}</p>${h1(p.title)}</header>${side}<div class="prose">${html}</div></article>`;
+        },
         paired ? undefined : section);
     }
   }

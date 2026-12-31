@@ -44,6 +44,7 @@ export const text = {
     allWriting: 'All writing',
     lifeIntro: 'Cheese I have tried, everyday things, and notes on culture.',
     allLife: 'All life notes',
+    toc: 'In this post',
     inOther: 'In Chinese', // shown on posts that have no English version
     empty: 'The first post is on its way.',
     draft: 'Draft',
@@ -91,7 +92,7 @@ export const text = {
     htmlLang: 'zh-Hant-TW',
     writing: '文章',
     life: '生活札記',
-    ask: '問我問題',
+    ask: 'Ask me',
     about: '關於',
     switchTo: 'English',
     theme: '切換深色或淺色',
@@ -120,6 +121,7 @@ export const text = {
     allWriting: '所有文章',
     lifeIntro: '起司開箱、日常，還有一些文化觀察。',
     allLife: '所有札記',
+    toc: '本文章節',
     inOther: '英文', // 只有英文版的文章會標這個
     empty: '第一篇還在寫。',
     draft: '草稿',

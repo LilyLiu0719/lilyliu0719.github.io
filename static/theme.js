@@ -12,3 +12,16 @@
     try { localStorage.setItem('theme', root.dataset.mode); } catch {}
   });
 }
+
+// Marks the section being read in a post's side list.
+addEventListener('DOMContentLoaded', () => {
+  const links = [...document.querySelectorAll('.toc a')];
+  if (!links.length) return;
+  const heads = links.map((a) => document.getElementById(a.hash.slice(1)));
+  const mark = () => {
+    const now = heads.findLastIndex((h) => h.getBoundingClientRect().top < 120);
+    links.forEach((a, i) => (i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+});
